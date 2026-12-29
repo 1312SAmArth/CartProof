@@ -1,85 +1,87 @@
 # CartProof
 
-**Which store will actually charge the least at checkout, and how many stores must we check to know?**
+CartProof compares the amount due now for **one exact product variant**. It can recommend a verified listing, ask for clarification or report no verified deal. It has no order, payment or account tools. The included offers are synthetic. Verification checks a supplied quote snapshot. There is no live retailer coverage.
 
-CartProof is a tool-using shopping agent and an evaluation harness for Indian checkout offers. A controller can be a local algorithm or a language model. Both must justify the final answer through the same read-only tools. Run a synthetic checkout, watch a coupon fail, then inspect the evidence that the next store wins.
+## Try it in a minute
 
-## Try it in 60 seconds
+Open **dist/index.html** in a modern browser. The portable build includes the offers, code, font and illustrations. It works offline. If you have a source-only checkout, run `node build.js` first.
 
-Open **dist/index.html** directly in a modern browser. No install, network or API key is required for the two deterministic policies.
+1. The default is Sonic Arc Pro, Graphite, under ₹8,000 with HDFC within four days. EchoMart projects ₹7,990 − ₹1,600 = ₹6,390. Its BEAT20 code fails at checkout. The revised amount is ₹7,990.
+2. **PixelCart wins at ₹7,050** with next-day delivery. SOUND500 takes ₹500 off ₹8,299. The remaining ₹7,799 clears the ₹7,500 bank threshold. Ten percent is ₹779.90, rounded down to ₹779 and below the ₹900 cap. Add ₹30 fees. The result saves ₹940 against EchoMart's revised amount.
+3. Click **Details** for either store to inspect every payment combination. **Tool calls** shows what was available at each step. **Replay** rechecks the observations. Choose **Export trace**, then **Replay a trace file** at the bottom to recheck the same evidence in another copy of the demo.
+4. Switch HDFC to ICICI. AudioBay wins at ₹6,998. Its ₹800 later cashback stays separate. Switch back and change the limit to **Under ₹7,050** to see no deal. **Up to ₹7,050** admits PixelCart.
+5. In **Eval lab**, click **Run again**. Open **Ambiguous capacity** and choose 128 GB. **Catalog** accepts replacement quote JSON, including [the lamp example](examples/custom.json). Edits last until reload. Running a lab case restores the sample catalog after confirmation.
 
-1. The default search is for Sonic Arc Pro headphones under ₹8,000 with HDFC. EchoMart appears to cost ₹6,390. Its coupon fails, so checkout becomes ₹7,990.
-2. PixelCart wins at ₹7,050. The arithmetic is ₹8,299 − ₹500 − ₹779 + ₹30. The card discount is rounded down to whole rupees. Three other stores cannot beat that total, even under their most favourable valid terms.
-3. Switch to ICICI. AudioBay wins at ₹6,998. Its ₹800 deferred cashback is shown separately.
-4. In **Eval lab**, click **Ambiguous capacity** and choose a phone variant. Review **Tool calls** and export the trace.
-5. Try your own quotes in **Catalog**. The sample merchants and prices are fictional. Checkout here means checking a supplied record. There is no retailer connection, live stock lookup or purchase flow.
+## Run locally
 
-## Run the project
+Use Node.js 24.2 or newer, with no package installation for the app, benchmark or Node tests. From the project folder run any of the following.
 
-Use Node.js 24.2 or newer in the project directory. All runtime and test dependencies are built in.
+```sh
+node build.js
+node server.js
+```
+
+Open http://127.0.0.1:3030 and stop the server with Ctrl+C. You can also run these commands without the server.
 
 ```sh
 node --test
 node evaluate.js
-node cli.js "Nova 12 128 GB under 23k with SBI"
-node cli.js --catalog=examples/custom.json "Desk Lamp with SBI"
-node server.js
+node evaluate.js --json
+node cli.js "Nova 12 128 GB under 23k with SBI within 3 days"
+node cli.js --catalog=examples/custom.json "Desk Lamp Warm up to 1350 with SBI tomorrow"
+node cli.js --full "headphones with HDFC"
+node cli.js --replay=examples/trace.json
+node cli.js --interactive < examples/session.jsonl
 ```
 
-Open http://127.0.0.1:3030 while the server runs. Stop it with Ctrl+C. Rebuild the portable file with `node build.js`. To compare with exhaustive verification, add `--full` to a CLI search.
+The npm equivalents include `npm test`, `npm run eval`, `npm run build` and `npm start`. To replay your own export, replace the file after `--replay=`. See [the sample transcript](examples/observations.jsonl) for expected interactive output. CI runs the tests, benchmark, build and evidence checks. Optional UI smoke testing uses Python with Playwright and Chromium. After building, run `python tests/browser.py` with those installed. Set CHROMIUM to a browser executable if needed.
 
-### Let a language model drive the tools
+## Request and data contract
 
-The optional backend calls an OpenAI-compatible Chat Completions endpoint with function tools. Choose a model supporting multi-turn function calls. A local example for PowerShell, assuming the model is already installed and served by Ollama, is below. Substitute your actual installed model name.
+Use a product name or listed alias, a variant such as 128 GB or UK 9, a limit, one payment choice and a deadline. **Under**, **below** and **less than** are strict. **Up to**, **at most**, **budget** and a bare rupee amount include the boundary. Use whole INR or shorthand such as 7.05k. A card name means the shopper is eligible for that card's stated offer. Supported cards are HDFC, ICICI, SBI and AXIS. Omitted card means no card discount. Use today, tomorrow or within N days.
 
-```powershell
-$env:MODEL_BASE_URL = "http://127.0.0.1:11434/v1"
-$env:MODEL_NAME = "qwen3:8b"
-node cli.js --model "Sonic Arc Pro headphones under 8000 with HDFC"
-node server.js
-```
+The controlled parser allows exploratory searches with omitted limits. They have no price ceiling and a 90-day delivery horizon. Check the interpreted constraints before using a result. Unknown terms, conflicting caps and unresolved variants can trigger clarification. This parser cannot interpret arbitrary prose, local holidays, pin codes, EMI terms or multiple products.
 
-Choose **LLM · external** in the policy menu on the local server. For a hosted provider, set MODEL_BASE_URL to its trusted HTTPS API root, MODEL_NAME to a compatible model and MODEL_API_KEY through your local environment. The default API root is https://api.openai.com/v1. Keep keys out of the browser and Git. Model mode transmits the query and tool outputs, including merchant details, to the configured endpoint. Use public test data. Hosted calls may incur charges. The server binds to loopback only.
+The included five variants and 19 listings are fictional fixtures in [src/catalog.js](src/catalog.js), based on the supplied CartProof archive plus an Orbit Mini tie control. No quotes were scraped or obtained from a merchant. The named banks illustrate payment rules. The headphone illustration was generated for this demo. The embedded Inter font subset uses the [SIL Open Font License](ui/OFL.txt).
+
+For your own data, copy [examples/custom.json](examples/custom.json) and replace the array in Catalog. Record one unit, tax included, at the same destination and checkout time. Use public or anonymized data. Keep the original observation time, source and evidence separately.
+
+| Record | Required fields and optional terms |
+| --- | --- |
+| Product | `product`, `variant`, `offers`. The normalized product and variant together identify an exact SKU. Optional `aliases` and `kind` (audio, phone, shoe, other). |
+| Listing | Globally unique `id` of 1–20 ASCII letters, digits or hyphens, plus `store`, positive `price`, and `days` from 0 to 90. Optional fixed `fee` and deferred `cashback` default to zero. |
+| Discounts | Optional `coupon` with code, off and min. Optional `bank` with card, percent, cap and min. Use `stack:true` only when combining is allowed. |
+| Checkout | Optional `checkout` object with replacement price, stock boolean or reject boolean for the coupon. Mark possible price drops with `allowMarkdown:true`. Missing exceptions mean the stated terms are assumed to hold. |
+
+The validator accepts up to 40 variants with 1–20 offers each. Monetary fields are integers from ₹0 to ₹1 crore, subject to positive prices. Percentage is an integer from 0 to 100. Fees, ETA and payment rules stay fixed. A successful replay checks consistency with the input snapshot. It cannot authenticate the source, ensure freshness or independently confirm card eligibility.
+
+## Agent and evidence
+
+[ReAct, Yao et al., 2023](https://arxiv.org/abs/2210.03629) motivates alternating tool actions with observations. In [src/agent.js](src/agent.js) each function response becomes a tool message for the next model turn. EchoMart's failure is first observable during checkout. The next action can switch to PixelCart. [src/engine.js](src/engine.js) implements the same session for the offline controller. The price bound, tool permissions and final verifier are specific to CartProof. The project does not reproduce the paper's experiments.
+
+| Tool | Evidence and guard |
+| --- | --- |
+| search({}) | Resolve the fixed request and return listing metadata. Clarification can go straight to finish. |
+| compare({}) | Enumerate eligible payment paths, reasons for failures, estimates and guaranteed floors. Checkout exceptions remain hidden. |
+| checkout({ids}) | Probe previously unchecked, on-time IDs. Recompute each amount from the observed stock, price and code acceptance. |
+| finish({id}) | Accept only the best verified ID or a justified null. Reject early decisions when an unchecked listing could still win. |
+
+Each export includes the query, **entire quote snapshot**, accepted calls, observations and decision. Inspect it before sharing. Model metrics include sanitized failure descriptions. Free-form model output, private reasoning and provider credentials are excluded. Replay reruns accepted calls against the saved snapshot and compares observations and final evidence. Timing, controller identity and rejected model attempts are outside the replay check.
+
+## Optional model controller
+
+The local server and CLI support OpenAI-compatible Chat Completions with function calling. For an already running local endpoint, set the environment variables in your shell. Substitute your installed model name.
 
 ```sh
+export MODEL_BASE_URL=http://127.0.0.1:11434/v1
+export MODEL_NAME=your-tool-capable-model
+node cli.js --model "Sonic Arc Pro under 8000 with HDFC within 4 days"
 node evaluate.js --model --limit=3
+node server.js
 ```
 
-This runs three cases by default. Set the limit to 28 for the full suite. Record the model, exact matches, error count, tokens when reported, probes and elapsed time. There is a maximum of 12 model requests per case with a 45-second timeout per request. Invalid calls return structured feedback, with a cutoff after three failures. Provider errors stop the run. No automatic policy fallback or fabricated model score.
+For a hosted endpoint, set a trusted HTTPS API root and supply MODEL_API_KEY through the server environment only. The default root is https://api.openai.com/v1. The UI exposes **LLM · external** only on a configured local server and requests confirmation before transmission. The query and tool observations go to that provider. Use non-sensitive examples and account for possible fees. The local server binds to loopback.
 
-### Inspect a tool session
+The ceiling is 12 requests per case, 45 seconds per provider request, 24 calls per response and three invalid calls per run. Protocol errors, exhaustion and provider failures suppress recommendations. The runner defaults to three cases. Use `--limit=40` for the full suite. It reports exact matches, failures, calls, listing probes, rounds, elapsed time and tokens when available. A failed case causes a nonzero exit. No live-model score is included.
 
-Run `node cli.js --interactive`, then enter the lines from **examples/session.jsonl** one at a time. The first line of output identifies the query. Compare subsequent observations with **examples/observations.jsonl**. This is a recorded interactive example, independent of the provider integration.
-
-```powershell
-Get-Content examples/session.jsonl | node cli.js --interactive
-```
-
-## Design
-
-| Component | Responsibility |
-| --- | --- |
-| src/catalog.js | Validate offers, fixtures, unique IDs and price change constraints |
-| src/engine.js | Resolve intent, price combinations, derive floors, enforce tool order and certify the final decision |
-| src/agent.js | Prompt, tool schemas, bounded model loop, error handling and usage measurements |
-| src/benchmark.js | Fixed labels and four policies with shared parsing and tie-breaking |
-| ui/ | Browser interface, generated inline art and local evaluation lab |
-| server.js | Optional model API and loopback UI |
-| docs/ | Build brief, raw results, experiment design and interview notes |
-
-The [ReAct paper](https://arxiv.org/abs/2210.03629) motivates interleaving actions and external observations. Here a rejected coupon changes the next decision. The model chooses tools and arguments. Code controls monetary calculations and rejects a premature or incorrect finish. The trace contains actions and observations only. The offline policy uses the same session API. The language parser is rule-based in both modes.
-
-**Tool contract**
-
-1. `search({})` resolves the immutable request and returns listing metadata. A missing variant or unsupported product can trigger clarification.
-2. `compare({})` returns on-time candidates, combinations, projected totals and lower bounds. Checkout exceptions stay hidden.
-3. `checkout({ids})` reads previously unchecked records and recomputes actual payable totals. Each distinct listing is counted as a probe, including batched calls.
-4. `finish({id})` succeeds only for the verified best eligible ID, or null for clarification or no deal. The controller cannot finish if an unchecked candidate can still win.
-
-## Your own catalog
-
-Copy **examples/custom.json** into Catalog and edit it. Use unique alphanumeric IDs or hyphens and one object per exact variant. Every offer needs id, store, price and days. Optional fields are fee, cashback, coupon, bank, stack, allowMarkdown and checkout. For fixed coupons supply code, off and min. For bank offers supply card, percent, cap and min. Set stack to true only if both discounts may combine. A checkout object can contain a new price, stock=false or reject=true. A price drop requires allowMarkdown=true. All other offer terms stay fixed. An omitted exception means the entered terms are assumed to hold.
-
-Supported input includes an exact product name or listed alias, capacity such as 128 GB, shoe size such as UK 9, a single card from HDFC, ICICI, SBI or AXIS, an optional deadline such as within 2 days, and a limit such as under ₹8k or up to 8000. Missing card means no card discount. **Under** is strict. **Up to** includes the boundary. Check the parsed intent in the trace. Unsupported modifiers can be ignored. Treat this as a controlled comparison tool. It does not perform open-world product matching, handle EMI or loyalty programmes, or validate a cardholder's eligibility with a bank.
-
-See [the experiment](docs/EXPERIMENT.md), [interview guide](docs/INTERVIEW.md) and [reusable build prompt](docs/BUILD_PROMPT.md).
+See [the experiment and cost analysis](docs/EXPERIMENT.md), [live provider design](docs/PROVIDER.md) and [interview script](docs/INTERVIEW.md).

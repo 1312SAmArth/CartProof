@@ -41,17 +41,30 @@ export const catalog = [
       listing('D3','Urban Lane',2999,4,{fee:400}),
       listing('D4','PixelCart',3299,2,{checkout:{stock:false}})
     ]
+  },
+  {
+    product:'Orbit Mini', variant:'Slate', kind:'other', aliases:['speaker'],
+    offers:[
+      listing('E3','EchoMart',1500,2),
+      listing('E2','PixelCart',1500,1),
+      listing('E1','Volt Store',1500,1)
+    ]
   }
 ];
 export const demos = [
-  'Sonic Arc Pro headphones under ₹8,000 with HDFC',
+  'Sonic Arc Pro under ₹8,000 with HDFC within 4 days',
   'Nova 12 128 GB under ₹23k with SBI',
   'Nova 12 256 GB within 2 days with ICICI',
   'Stride One UK 9 shoes under ₹3,500',
+  'Orbit Mini Slate up to ₹1,500 by tomorrow',
   'Nova 12 under ₹25,000',
 ];
 
 export const banks = ['HDFC','ICICI','SBI','AXIS','NONE'];
+export const normalize = s => s.toLowerCase().replace(/(\d)\s+gb\b/g,'$1gb')
+  .replace(/\buk\s*(\d+)/g,'uk $1').replace(/[^\p{L}\p{N}+.]+/gu,' ').trim();
+export const sku = p => normalize(p.product+' '+p.variant);
+
 export function validateCatalog(input) {
   const ids = new Set(), names = new Set();
   function check(ok, key) { if (!ok) throw Error('Invalid catalog field or duplicate value — ' + key); }
@@ -65,11 +78,12 @@ export function validateCatalog(input) {
   for (const p of input) {
     fields(p,'product variant kind aliases offers');
     check(str(p.product) && str(p.variant), 'product / variant');
-    const name = (p.product+' '+p.variant).toLowerCase();
+    check(normalize(p.product) && normalize(p.variant),'empty identity');
+    const name = sku(p);
     check(!names.has(name), name);
     names.add(name);
     check(p.kind === undefined || ['audio','phone','shoe','other'].includes(p.kind),'kind');
-    check(p.aliases === undefined || (Array.isArray(p.aliases) && p.aliases.length<=10 && p.aliases.every(str)), 'aliases');
+    check(p.aliases === undefined || (Array.isArray(p.aliases) && p.aliases.length<=10 && p.aliases.every(a=>str(a)&&normalize(a))), 'aliases');
     check(Array.isArray(p.offers) && p.offers.length && p.offers.length<=20,'offers');
     for (const o of p.offers) {
       fields(o,'id store price days fee cashback coupon bank stack checkout allowMarkdown');
@@ -90,6 +104,7 @@ export function validateCatalog(input) {
       check(o.allowMarkdown===undefined || typeof o.allowMarkdown==='boolean','allowMarkdown');
       if(o.checkout!==undefined) {
         fields(o.checkout,'reject stock price');
+        check(!o.checkout.reject || o.coupon,'rejection requires coupon');
         check(o.allowMarkdown || !(o.checkout.price<o.price),'allowMarkdown must be true for price drops');
         for(const k of ['reject','stock']) check(o.checkout[k]===undefined || typeof o.checkout[k]==='boolean',k);
         check(o.checkout.price===undefined || (amount(o.checkout.price) && o.checkout.price>0),'checkout.price');

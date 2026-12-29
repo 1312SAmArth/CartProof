@@ -1,0 +1,1386 @@
+{
+  "status": "deal",
+  "id": "A2",
+  "payable": 7050,
+  "query": "Sonic Arc Pro under ₹8,000 with HDFC within 4 days",
+  "intent": {
+    "budget": 8000,
+    "strict": true,
+    "days": 4,
+    "card": "HDFC"
+  },
+  "source": "Synthetic catalog",
+  "sku": "sonic arc pro graphite",
+  "snapshot": [
+    {
+      "product": "Sonic Arc Pro",
+      "variant": "Graphite",
+      "kind": "audio",
+      "aliases": [
+        "headphones",
+        "arc pro",
+        "headset",
+        "sonic"
+      ],
+      "offers": [
+        {
+          "id": "A1",
+          "store": "EchoMart",
+          "price": 7990,
+          "days": 2,
+          "fee": 0,
+          "coupon": {
+            "code": "BEAT20",
+            "off": 1600,
+            "min": 0
+          },
+          "checkout": {
+            "reject": true
+          }
+        },
+        {
+          "id": "A2",
+          "store": "PixelCart",
+          "price": 8299,
+          "days": 1,
+          "fee": 30,
+          "coupon": {
+            "code": "SOUND500",
+            "off": 500,
+            "min": 0
+          },
+          "bank": {
+            "card": "HDFC",
+            "percent": 10,
+            "cap": 900,
+            "min": 7500
+          },
+          "stack": true
+        },
+        {
+          "id": "A3",
+          "store": "AudioBay",
+          "price": 7499,
+          "days": 3,
+          "fee": 99,
+          "cashback": 800,
+          "bank": {
+            "card": "ICICI",
+            "percent": 10,
+            "cap": 600,
+            "min": 0
+          }
+        },
+        {
+          "id": "A4",
+          "store": "Volt Store",
+          "price": 7690,
+          "days": 2,
+          "fee": 0,
+          "coupon": {
+            "code": "NEW400",
+            "off": 400,
+            "min": 0
+          },
+          "bank": {
+            "card": "SBI",
+            "percent": 12,
+            "cap": 900,
+            "min": 0
+          },
+          "stack": false
+        },
+        {
+          "id": "A5",
+          "store": "Urban HiFi",
+          "price": 6999,
+          "days": 4,
+          "fee": 199,
+          "checkout": {
+            "price": 7399
+          }
+        }
+      ]
+    },
+    {
+      "product": "Nova 12",
+      "variant": "128 GB",
+      "kind": "phone",
+      "aliases": [
+        "phone",
+        "nova 12",
+        "smartphone"
+      ],
+      "offers": [
+        {
+          "id": "B1",
+          "store": "PixelCart",
+          "price": 23999,
+          "days": 2,
+          "fee": 0,
+          "bank": {
+            "card": "SBI",
+            "percent": 10,
+            "cap": 1500,
+            "min": 0
+          },
+          "coupon": {
+            "code": "NOVA",
+            "off": 800,
+            "min": 0
+          }
+        },
+        {
+          "id": "B2",
+          "store": "Volt Store",
+          "price": 22999,
+          "days": 1,
+          "fee": 49,
+          "cashback": 1500
+        },
+        {
+          "id": "B3",
+          "store": "EchoMart",
+          "price": 22500,
+          "days": 3,
+          "fee": 0,
+          "checkout": {
+            "stock": false
+          }
+        },
+        {
+          "id": "B4",
+          "store": "MobileHub",
+          "price": 24999,
+          "days": 2,
+          "fee": 0,
+          "coupon": {
+            "code": "FEST",
+            "off": 1000,
+            "min": 0
+          },
+          "bank": {
+            "card": "HDFC",
+            "percent": 10,
+            "cap": 2500,
+            "min": 23000
+          },
+          "stack": true
+        }
+      ]
+    },
+    {
+      "product": "Nova 12",
+      "variant": "256 GB",
+      "kind": "phone",
+      "aliases": [
+        "phone",
+        "nova 12",
+        "smartphone"
+      ],
+      "offers": [
+        {
+          "id": "C1",
+          "store": "MobileHub",
+          "price": 26000,
+          "days": 1,
+          "fee": 0,
+          "bank": {
+            "card": "ICICI",
+            "percent": 10,
+            "cap": 2000,
+            "min": 0
+          }
+        },
+        {
+          "id": "C2",
+          "store": "PixelCart",
+          "price": 25500,
+          "days": 2,
+          "fee": 0,
+          "coupon": {
+            "code": "EXTRA",
+            "off": 1000,
+            "min": 0
+          },
+          "checkout": {
+            "price": 26999
+          }
+        },
+        {
+          "id": "C3",
+          "store": "Volt Store",
+          "price": 26500,
+          "days": 3,
+          "fee": 100,
+          "bank": {
+            "card": "SBI",
+            "percent": 10,
+            "cap": 1500,
+            "min": 0
+          },
+          "cashback": 2000
+        }
+      ]
+    },
+    {
+      "product": "Stride One",
+      "variant": "UK 9",
+      "kind": "shoe",
+      "aliases": [
+        "shoes",
+        "sneakers",
+        "stride"
+      ],
+      "offers": [
+        {
+          "id": "D1",
+          "store": "Trackside",
+          "price": 3499,
+          "days": 2,
+          "fee": 100,
+          "coupon": {
+            "code": "RUN",
+            "off": 500,
+            "min": 3500
+          }
+        },
+        {
+          "id": "D2",
+          "store": "Step Lab",
+          "price": 3699,
+          "days": 1,
+          "fee": 0,
+          "coupon": {
+            "code": "SPRINT",
+            "off": 300,
+            "min": 0
+          },
+          "bank": {
+            "card": "HDFC",
+            "percent": 10,
+            "cap": 500,
+            "min": 3500
+          },
+          "stack": true
+        },
+        {
+          "id": "D3",
+          "store": "Urban Lane",
+          "price": 2999,
+          "days": 4,
+          "fee": 400
+        },
+        {
+          "id": "D4",
+          "store": "PixelCart",
+          "price": 3299,
+          "days": 2,
+          "fee": 0,
+          "checkout": {
+            "stock": false
+          }
+        }
+      ]
+    },
+    {
+      "product": "Orbit Mini",
+      "variant": "Slate",
+      "kind": "other",
+      "aliases": [
+        "speaker"
+      ],
+      "offers": [
+        {
+          "id": "E3",
+          "store": "EchoMart",
+          "price": 1500,
+          "days": 2,
+          "fee": 0
+        },
+        {
+          "id": "E2",
+          "store": "PixelCart",
+          "price": 1500,
+          "days": 1,
+          "fee": 0
+        },
+        {
+          "id": "E1",
+          "store": "Volt Store",
+          "price": 1500,
+          "days": 1,
+          "fee": 0
+        }
+      ]
+    }
+  ],
+  "product": "Sonic Arc Pro",
+  "variant": "Graphite",
+  "kind": "audio",
+  "winner": {
+    "id": "A2",
+    "store": "PixelCart",
+    "days": 1,
+    "base": 8299,
+    "fee": 30,
+    "cashback": 0,
+    "terms": {
+      "coupon": {
+        "code": "SOUND500",
+        "off": 500,
+        "min": 0
+      },
+      "bank": {
+        "card": "HDFC",
+        "percent": 10,
+        "cap": 900,
+        "min": 7500
+      },
+      "stack": true,
+      "allowMarkdown": false
+    },
+    "code": "SOUND500",
+    "card": "HDFC",
+    "reason": null,
+    "discount": 500,
+    "bankOff": 779,
+    "total": 7050,
+    "issues": [],
+    "available": true,
+    "verified": true,
+    "alternatives": [
+      {
+        "code": null,
+        "card": null,
+        "reason": null,
+        "discount": 0,
+        "bankOff": 0,
+        "total": 8329
+      },
+      {
+        "code": null,
+        "card": "HDFC",
+        "reason": null,
+        "discount": 0,
+        "bankOff": 829,
+        "total": 7500
+      },
+      {
+        "code": "SOUND500",
+        "card": null,
+        "reason": null,
+        "discount": 500,
+        "bankOff": 0,
+        "total": 7829
+      },
+      {
+        "code": "SOUND500",
+        "card": "HDFC",
+        "reason": null,
+        "discount": 500,
+        "bankOff": 779,
+        "total": 7050
+      }
+    ]
+  },
+  "skipped": [
+    {
+      "id": "A5",
+      "store": "Urban HiFi",
+      "days": 4,
+      "base": 6999,
+      "fee": 199,
+      "cashback": 0,
+      "terms": {
+        "coupon": null,
+        "bank": null,
+        "stack": false,
+        "allowMarkdown": false
+      },
+      "code": null,
+      "card": null,
+      "reason": null,
+      "discount": 0,
+      "bankOff": 0,
+      "total": 7198,
+      "issues": [],
+      "available": true,
+      "verified": false,
+      "alternatives": [
+        {
+          "code": null,
+          "card": null,
+          "reason": null,
+          "discount": 0,
+          "bankOff": 0,
+          "total": 7198
+        }
+      ],
+      "floor": 7198
+    },
+    {
+      "id": "A4",
+      "store": "Volt Store",
+      "days": 2,
+      "base": 7690,
+      "fee": 0,
+      "cashback": 0,
+      "terms": {
+        "coupon": {
+          "code": "NEW400",
+          "off": 400,
+          "min": 0
+        },
+        "bank": {
+          "card": "SBI",
+          "percent": 12,
+          "cap": 900,
+          "min": 0
+        },
+        "stack": false,
+        "allowMarkdown": false
+      },
+      "code": "NEW400",
+      "card": null,
+      "reason": null,
+      "discount": 400,
+      "bankOff": 0,
+      "total": 7290,
+      "issues": [
+        "SBI card required"
+      ],
+      "available": true,
+      "verified": false,
+      "alternatives": [
+        {
+          "code": null,
+          "card": null,
+          "reason": null,
+          "discount": 0,
+          "bankOff": 0,
+          "total": 7690
+        },
+        {
+          "code": null,
+          "card": "SBI",
+          "reason": "SBI card required",
+          "discount": 0,
+          "bankOff": 0,
+          "total": null
+        },
+        {
+          "code": "NEW400",
+          "card": null,
+          "reason": null,
+          "discount": 400,
+          "bankOff": 0,
+          "total": 7290
+        },
+        {
+          "code": "NEW400",
+          "card": "SBI",
+          "reason": "SBI card required",
+          "discount": 0,
+          "bankOff": 0,
+          "total": null
+        }
+      ],
+      "floor": 7290
+    },
+    {
+      "id": "A3",
+      "store": "AudioBay",
+      "days": 3,
+      "base": 7499,
+      "fee": 99,
+      "cashback": 800,
+      "terms": {
+        "coupon": null,
+        "bank": {
+          "card": "ICICI",
+          "percent": 10,
+          "cap": 600,
+          "min": 0
+        },
+        "stack": false,
+        "allowMarkdown": false
+      },
+      "code": null,
+      "card": null,
+      "reason": null,
+      "discount": 0,
+      "bankOff": 0,
+      "total": 7598,
+      "issues": [
+        "ICICI card required"
+      ],
+      "available": true,
+      "verified": false,
+      "alternatives": [
+        {
+          "code": null,
+          "card": null,
+          "reason": null,
+          "discount": 0,
+          "bankOff": 0,
+          "total": 7598
+        },
+        {
+          "code": null,
+          "card": "ICICI",
+          "reason": "ICICI card required",
+          "discount": 0,
+          "bankOff": 0,
+          "total": null
+        }
+      ],
+      "floor": 7598
+    }
+  ],
+  "estimates": [
+    {
+      "id": "A1",
+      "store": "EchoMart",
+      "days": 2,
+      "base": 7990,
+      "fee": 0,
+      "cashback": 0,
+      "terms": {
+        "coupon": {
+          "code": "BEAT20",
+          "off": 1600,
+          "min": 0
+        },
+        "bank": null,
+        "stack": false,
+        "allowMarkdown": false
+      },
+      "code": "BEAT20",
+      "card": null,
+      "reason": null,
+      "discount": 1600,
+      "bankOff": 0,
+      "total": 6390,
+      "issues": [],
+      "available": true,
+      "verified": false,
+      "alternatives": [
+        {
+          "code": null,
+          "card": null,
+          "reason": null,
+          "discount": 0,
+          "bankOff": 0,
+          "total": 7990
+        },
+        {
+          "code": "BEAT20",
+          "card": null,
+          "reason": null,
+          "discount": 1600,
+          "bankOff": 0,
+          "total": 6390
+        }
+      ],
+      "floor": 6390
+    },
+    {
+      "id": "A2",
+      "store": "PixelCart",
+      "days": 1,
+      "base": 8299,
+      "fee": 30,
+      "cashback": 0,
+      "terms": {
+        "coupon": {
+          "code": "SOUND500",
+          "off": 500,
+          "min": 0
+        },
+        "bank": {
+          "card": "HDFC",
+          "percent": 10,
+          "cap": 900,
+          "min": 7500
+        },
+        "stack": true,
+        "allowMarkdown": false
+      },
+      "code": "SOUND500",
+      "card": "HDFC",
+      "reason": null,
+      "discount": 500,
+      "bankOff": 779,
+      "total": 7050,
+      "issues": [],
+      "available": true,
+      "verified": false,
+      "alternatives": [
+        {
+          "code": null,
+          "card": null,
+          "reason": null,
+          "discount": 0,
+          "bankOff": 0,
+          "total": 8329
+        },
+        {
+          "code": null,
+          "card": "HDFC",
+          "reason": null,
+          "discount": 0,
+          "bankOff": 829,
+          "total": 7500
+        },
+        {
+          "code": "SOUND500",
+          "card": null,
+          "reason": null,
+          "discount": 500,
+          "bankOff": 0,
+          "total": 7829
+        },
+        {
+          "code": "SOUND500",
+          "card": "HDFC",
+          "reason": null,
+          "discount": 500,
+          "bankOff": 779,
+          "total": 7050
+        }
+      ],
+      "floor": 7050
+    },
+    {
+      "id": "A5",
+      "store": "Urban HiFi",
+      "days": 4,
+      "base": 6999,
+      "fee": 199,
+      "cashback": 0,
+      "terms": {
+        "coupon": null,
+        "bank": null,
+        "stack": false,
+        "allowMarkdown": false
+      },
+      "code": null,
+      "card": null,
+      "reason": null,
+      "discount": 0,
+      "bankOff": 0,
+      "total": 7198,
+      "issues": [],
+      "available": true,
+      "verified": false,
+      "alternatives": [
+        {
+          "code": null,
+          "card": null,
+          "reason": null,
+          "discount": 0,
+          "bankOff": 0,
+          "total": 7198
+        }
+      ],
+      "floor": 7198
+    },
+    {
+      "id": "A4",
+      "store": "Volt Store",
+      "days": 2,
+      "base": 7690,
+      "fee": 0,
+      "cashback": 0,
+      "terms": {
+        "coupon": {
+          "code": "NEW400",
+          "off": 400,
+          "min": 0
+        },
+        "bank": {
+          "card": "SBI",
+          "percent": 12,
+          "cap": 900,
+          "min": 0
+        },
+        "stack": false,
+        "allowMarkdown": false
+      },
+      "code": "NEW400",
+      "card": null,
+      "reason": null,
+      "discount": 400,
+      "bankOff": 0,
+      "total": 7290,
+      "issues": [
+        "SBI card required"
+      ],
+      "available": true,
+      "verified": false,
+      "alternatives": [
+        {
+          "code": null,
+          "card": null,
+          "reason": null,
+          "discount": 0,
+          "bankOff": 0,
+          "total": 7690
+        },
+        {
+          "code": null,
+          "card": "SBI",
+          "reason": "SBI card required",
+          "discount": 0,
+          "bankOff": 0,
+          "total": null
+        },
+        {
+          "code": "NEW400",
+          "card": null,
+          "reason": null,
+          "discount": 400,
+          "bankOff": 0,
+          "total": 7290
+        },
+        {
+          "code": "NEW400",
+          "card": "SBI",
+          "reason": "SBI card required",
+          "discount": 0,
+          "bankOff": 0,
+          "total": null
+        }
+      ],
+      "floor": 7290
+    },
+    {
+      "id": "A3",
+      "store": "AudioBay",
+      "days": 3,
+      "base": 7499,
+      "fee": 99,
+      "cashback": 800,
+      "terms": {
+        "coupon": null,
+        "bank": {
+          "card": "ICICI",
+          "percent": 10,
+          "cap": 600,
+          "min": 0
+        },
+        "stack": false,
+        "allowMarkdown": false
+      },
+      "code": null,
+      "card": null,
+      "reason": null,
+      "discount": 0,
+      "bankOff": 0,
+      "total": 7598,
+      "issues": [
+        "ICICI card required"
+      ],
+      "available": true,
+      "verified": false,
+      "alternatives": [
+        {
+          "code": null,
+          "card": null,
+          "reason": null,
+          "discount": 0,
+          "bankOff": 0,
+          "total": 7598
+        },
+        {
+          "code": null,
+          "card": "ICICI",
+          "reason": "ICICI card required",
+          "discount": 0,
+          "bankOff": 0,
+          "total": null
+        }
+      ],
+      "floor": 7598
+    }
+  ],
+  "checked": [
+    {
+      "id": "A2",
+      "store": "PixelCart",
+      "days": 1,
+      "base": 8299,
+      "fee": 30,
+      "cashback": 0,
+      "terms": {
+        "coupon": {
+          "code": "SOUND500",
+          "off": 500,
+          "min": 0
+        },
+        "bank": {
+          "card": "HDFC",
+          "percent": 10,
+          "cap": 900,
+          "min": 7500
+        },
+        "stack": true,
+        "allowMarkdown": false
+      },
+      "code": "SOUND500",
+      "card": "HDFC",
+      "reason": null,
+      "discount": 500,
+      "bankOff": 779,
+      "total": 7050,
+      "issues": [],
+      "available": true,
+      "verified": true,
+      "alternatives": [
+        {
+          "code": null,
+          "card": null,
+          "reason": null,
+          "discount": 0,
+          "bankOff": 0,
+          "total": 8329
+        },
+        {
+          "code": null,
+          "card": "HDFC",
+          "reason": null,
+          "discount": 0,
+          "bankOff": 829,
+          "total": 7500
+        },
+        {
+          "code": "SOUND500",
+          "card": null,
+          "reason": null,
+          "discount": 500,
+          "bankOff": 0,
+          "total": 7829
+        },
+        {
+          "code": "SOUND500",
+          "card": "HDFC",
+          "reason": null,
+          "discount": 500,
+          "bankOff": 779,
+          "total": 7050
+        }
+      ]
+    },
+    {
+      "id": "A1",
+      "store": "EchoMart",
+      "days": 2,
+      "base": 7990,
+      "fee": 0,
+      "cashback": 0,
+      "terms": {
+        "coupon": {
+          "code": "BEAT20",
+          "off": 1600,
+          "min": 0
+        },
+        "bank": null,
+        "stack": false,
+        "allowMarkdown": false
+      },
+      "code": null,
+      "card": null,
+      "reason": null,
+      "discount": 0,
+      "bankOff": 0,
+      "total": 7990,
+      "issues": [
+        "BEAT20 rejected at checkout"
+      ],
+      "available": true,
+      "verified": true,
+      "alternatives": [
+        {
+          "code": null,
+          "card": null,
+          "reason": null,
+          "discount": 0,
+          "bankOff": 0,
+          "total": 7990
+        },
+        {
+          "code": "BEAT20",
+          "card": null,
+          "reason": "BEAT20 rejected at checkout",
+          "discount": 0,
+          "bankOff": 0,
+          "total": null
+        }
+      ]
+    }
+  ],
+  "late": [],
+  "trace": [
+    {
+      "tool": "search",
+      "args": {},
+      "output": {
+        "budget": 8000,
+        "strict": true,
+        "days": 4,
+        "card": "HDFC",
+        "product": "Sonic Arc Pro · Graphite",
+        "sku": "sonic arc pro graphite",
+        "offers": [
+          {
+            "id": "A1",
+            "store": "EchoMart",
+            "days": 2,
+            "price": 7990
+          },
+          {
+            "id": "A2",
+            "store": "PixelCart",
+            "days": 1,
+            "price": 8299
+          },
+          {
+            "id": "A3",
+            "store": "AudioBay",
+            "days": 3,
+            "price": 7499
+          },
+          {
+            "id": "A4",
+            "store": "Volt Store",
+            "days": 2,
+            "price": 7690
+          },
+          {
+            "id": "A5",
+            "store": "Urban HiFi",
+            "days": 4,
+            "price": 6999
+          }
+        ]
+      }
+    },
+    {
+      "tool": "compare",
+      "args": {},
+      "output": [
+        {
+          "id": "A1",
+          "store": "EchoMart",
+          "days": 2,
+          "base": 7990,
+          "fee": 0,
+          "cashback": 0,
+          "terms": {
+            "coupon": {
+              "code": "BEAT20",
+              "off": 1600,
+              "min": 0
+            },
+            "bank": null,
+            "stack": false,
+            "allowMarkdown": false
+          },
+          "code": "BEAT20",
+          "card": null,
+          "reason": null,
+          "discount": 1600,
+          "bankOff": 0,
+          "total": 6390,
+          "issues": [],
+          "available": true,
+          "verified": false,
+          "alternatives": [
+            {
+              "code": null,
+              "card": null,
+              "reason": null,
+              "discount": 0,
+              "bankOff": 0,
+              "total": 7990
+            },
+            {
+              "code": "BEAT20",
+              "card": null,
+              "reason": null,
+              "discount": 1600,
+              "bankOff": 0,
+              "total": 6390
+            }
+          ],
+          "floor": 6390
+        },
+        {
+          "id": "A2",
+          "store": "PixelCart",
+          "days": 1,
+          "base": 8299,
+          "fee": 30,
+          "cashback": 0,
+          "terms": {
+            "coupon": {
+              "code": "SOUND500",
+              "off": 500,
+              "min": 0
+            },
+            "bank": {
+              "card": "HDFC",
+              "percent": 10,
+              "cap": 900,
+              "min": 7500
+            },
+            "stack": true,
+            "allowMarkdown": false
+          },
+          "code": "SOUND500",
+          "card": "HDFC",
+          "reason": null,
+          "discount": 500,
+          "bankOff": 779,
+          "total": 7050,
+          "issues": [],
+          "available": true,
+          "verified": false,
+          "alternatives": [
+            {
+              "code": null,
+              "card": null,
+              "reason": null,
+              "discount": 0,
+              "bankOff": 0,
+              "total": 8329
+            },
+            {
+              "code": null,
+              "card": "HDFC",
+              "reason": null,
+              "discount": 0,
+              "bankOff": 829,
+              "total": 7500
+            },
+            {
+              "code": "SOUND500",
+              "card": null,
+              "reason": null,
+              "discount": 500,
+              "bankOff": 0,
+              "total": 7829
+            },
+            {
+              "code": "SOUND500",
+              "card": "HDFC",
+              "reason": null,
+              "discount": 500,
+              "bankOff": 779,
+              "total": 7050
+            }
+          ],
+          "floor": 7050
+        },
+        {
+          "id": "A5",
+          "store": "Urban HiFi",
+          "days": 4,
+          "base": 6999,
+          "fee": 199,
+          "cashback": 0,
+          "terms": {
+            "coupon": null,
+            "bank": null,
+            "stack": false,
+            "allowMarkdown": false
+          },
+          "code": null,
+          "card": null,
+          "reason": null,
+          "discount": 0,
+          "bankOff": 0,
+          "total": 7198,
+          "issues": [],
+          "available": true,
+          "verified": false,
+          "alternatives": [
+            {
+              "code": null,
+              "card": null,
+              "reason": null,
+              "discount": 0,
+              "bankOff": 0,
+              "total": 7198
+            }
+          ],
+          "floor": 7198
+        },
+        {
+          "id": "A4",
+          "store": "Volt Store",
+          "days": 2,
+          "base": 7690,
+          "fee": 0,
+          "cashback": 0,
+          "terms": {
+            "coupon": {
+              "code": "NEW400",
+              "off": 400,
+              "min": 0
+            },
+            "bank": {
+              "card": "SBI",
+              "percent": 12,
+              "cap": 900,
+              "min": 0
+            },
+            "stack": false,
+            "allowMarkdown": false
+          },
+          "code": "NEW400",
+          "card": null,
+          "reason": null,
+          "discount": 400,
+          "bankOff": 0,
+          "total": 7290,
+          "issues": [
+            "SBI card required"
+          ],
+          "available": true,
+          "verified": false,
+          "alternatives": [
+            {
+              "code": null,
+              "card": null,
+              "reason": null,
+              "discount": 0,
+              "bankOff": 0,
+              "total": 7690
+            },
+            {
+              "code": null,
+              "card": "SBI",
+              "reason": "SBI card required",
+              "discount": 0,
+              "bankOff": 0,
+              "total": null
+            },
+            {
+              "code": "NEW400",
+              "card": null,
+              "reason": null,
+              "discount": 400,
+              "bankOff": 0,
+              "total": 7290
+            },
+            {
+              "code": "NEW400",
+              "card": "SBI",
+              "reason": "SBI card required",
+              "discount": 0,
+              "bankOff": 0,
+              "total": null
+            }
+          ],
+          "floor": 7290
+        },
+        {
+          "id": "A3",
+          "store": "AudioBay",
+          "days": 3,
+          "base": 7499,
+          "fee": 99,
+          "cashback": 800,
+          "terms": {
+            "coupon": null,
+            "bank": {
+              "card": "ICICI",
+              "percent": 10,
+              "cap": 600,
+              "min": 0
+            },
+            "stack": false,
+            "allowMarkdown": false
+          },
+          "code": null,
+          "card": null,
+          "reason": null,
+          "discount": 0,
+          "bankOff": 0,
+          "total": 7598,
+          "issues": [
+            "ICICI card required"
+          ],
+          "available": true,
+          "verified": false,
+          "alternatives": [
+            {
+              "code": null,
+              "card": null,
+              "reason": null,
+              "discount": 0,
+              "bankOff": 0,
+              "total": 7598
+            },
+            {
+              "code": null,
+              "card": "ICICI",
+              "reason": "ICICI card required",
+              "discount": 0,
+              "bankOff": 0,
+              "total": null
+            }
+          ],
+          "floor": 7598
+        }
+      ]
+    },
+    {
+      "tool": "checkout",
+      "args": {
+        "ids": [
+          "A1"
+        ]
+      },
+      "output": [
+        {
+          "id": "A1",
+          "store": "EchoMart",
+          "days": 2,
+          "base": 7990,
+          "fee": 0,
+          "cashback": 0,
+          "terms": {
+            "coupon": {
+              "code": "BEAT20",
+              "off": 1600,
+              "min": 0
+            },
+            "bank": null,
+            "stack": false,
+            "allowMarkdown": false
+          },
+          "code": null,
+          "card": null,
+          "reason": null,
+          "discount": 0,
+          "bankOff": 0,
+          "total": 7990,
+          "issues": [
+            "BEAT20 rejected at checkout"
+          ],
+          "available": true,
+          "verified": true,
+          "alternatives": [
+            {
+              "code": null,
+              "card": null,
+              "reason": null,
+              "discount": 0,
+              "bankOff": 0,
+              "total": 7990
+            },
+            {
+              "code": "BEAT20",
+              "card": null,
+              "reason": "BEAT20 rejected at checkout",
+              "discount": 0,
+              "bankOff": 0,
+              "total": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "tool": "checkout",
+      "args": {
+        "ids": [
+          "A2"
+        ]
+      },
+      "output": [
+        {
+          "id": "A2",
+          "store": "PixelCart",
+          "days": 1,
+          "base": 8299,
+          "fee": 30,
+          "cashback": 0,
+          "terms": {
+            "coupon": {
+              "code": "SOUND500",
+              "off": 500,
+              "min": 0
+            },
+            "bank": {
+              "card": "HDFC",
+              "percent": 10,
+              "cap": 900,
+              "min": 7500
+            },
+            "stack": true,
+            "allowMarkdown": false
+          },
+          "code": "SOUND500",
+          "card": "HDFC",
+          "reason": null,
+          "discount": 500,
+          "bankOff": 779,
+          "total": 7050,
+          "issues": [],
+          "available": true,
+          "verified": true,
+          "alternatives": [
+            {
+              "code": null,
+              "card": null,
+              "reason": null,
+              "discount": 0,
+              "bankOff": 0,
+              "total": 8329
+            },
+            {
+              "code": null,
+              "card": "HDFC",
+              "reason": null,
+              "discount": 0,
+              "bankOff": 829,
+              "total": 7500
+            },
+            {
+              "code": "SOUND500",
+              "card": null,
+              "reason": null,
+              "discount": 500,
+              "bankOff": 0,
+              "total": 7829
+            },
+            {
+              "code": "SOUND500",
+              "card": "HDFC",
+              "reason": null,
+              "discount": 500,
+              "bankOff": 779,
+              "total": 7050
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "tool": "finish",
+      "args": {
+        "id": "A2"
+      },
+      "output": {
+        "status": "deal",
+        "id": "A2",
+        "payable": 7050
+      }
+    }
+  ],
+  "policy": "Adaptive"
+}

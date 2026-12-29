@@ -1,10 +1,23 @@
 {
-  "scores": [
-    6,
-    11,
-    28,
-    28
+  "strategies": [
+    "Sticker price",
+    "Projected offers",
+    "Adaptive checkout"
   ],
+  "scores": [
+    15,
+    22,
+    40
+  ],
+  "calls": [
+    40,
+    71,
+    155
+  ],
+  "checks": 44,
+  "full": 100,
+  "fullCalls": 211,
+  "fullExact": 40,
   "rows": [
     {
       "name": "Failed coupon",
@@ -23,20 +36,22 @@
         [
           "A2",
           7050
-        ],
-        [
-          "A2",
-          7050
         ]
       ],
       "exact": [
         false,
         false,
-        true,
         true
       ],
+      "calls": [
+        1,
+        2,
+        5
+      ],
       "checks": 2,
-      "full": 5
+      "full": 5,
+      "fullCalls": 8,
+      "fullExact": true
     },
     {
       "name": "Bank switch",
@@ -55,20 +70,22 @@
         [
           "A3",
           6998
-        ],
-        [
-          "A3",
-          6998
         ]
       ],
       "exact": [
         false,
         false,
-        true,
         true
       ],
+      "calls": [
+        1,
+        2,
+        5
+      ],
       "checks": 2,
-      "full": 5
+      "full": 5,
+      "fullCalls": 8,
+      "fullExact": true
     },
     {
       "name": "Exclusive benefits",
@@ -87,20 +104,22 @@
         [
           "A4",
           6790
-        ],
-        [
-          "A4",
-          6790
         ]
       ],
       "exact": [
         false,
         false,
-        true,
         true
       ],
+      "calls": [
+        1,
+        2,
+        5
+      ],
       "checks": 2,
-      "full": 5
+      "full": 5,
+      "fullCalls": 8,
+      "fullExact": true
     },
     {
       "name": "Repriced listing",
@@ -119,20 +138,22 @@
         [
           "A4",
           7290
-        ],
-        [
-          "A4",
-          7290
         ]
       ],
       "exact": [
         false,
         false,
-        true,
         true
       ],
+      "calls": [
+        1,
+        2,
+        6
+      ],
       "checks": 3,
-      "full": 5
+      "full": 5,
+      "fullCalls": 8,
+      "fullExact": true
     },
     {
       "name": "Strict ceiling",
@@ -151,20 +172,22 @@
         [
           null,
           null
-        ],
-        [
-          null,
-          null
         ]
       ],
       "exact": [
         false,
         false,
-        true,
         true
       ],
+      "calls": [
+        1,
+        2,
+        4
+      ],
       "checks": 1,
-      "full": 5
+      "full": 5,
+      "fullCalls": 8,
+      "fullExact": true
     },
     {
       "name": "Inclusive ceiling",
@@ -183,20 +206,22 @@
         [
           "A2",
           7050
-        ],
-        [
-          "A2",
-          7050
         ]
       ],
       "exact": [
         false,
         false,
-        true,
         true
       ],
+      "calls": [
+        1,
+        2,
+        5
+      ],
       "checks": 2,
-      "full": 5
+      "full": 5,
+      "fullCalls": 8,
+      "fullExact": true
     },
     {
       "name": "Shipping fee",
@@ -215,20 +240,22 @@
         [
           "A2",
           7829
-        ],
-        [
-          "A2",
-          7829
         ]
       ],
       "exact": [
         false,
         true,
-        true,
         true
       ],
+      "calls": [
+        1,
+        2,
+        4
+      ],
       "checks": 1,
-      "full": 1
+      "full": 1,
+      "fullCalls": 4,
+      "fullExact": true
     },
     {
       "name": "Too late",
@@ -247,20 +274,22 @@
         [
           null,
           null
-        ],
-        [
-          null,
-          null
         ]
       ],
       "exact": [
         true,
         true,
-        true,
         true
       ],
+      "calls": [
+        1,
+        2,
+        3
+      ],
       "checks": 0,
-      "full": 0
+      "full": 0,
+      "fullCalls": 3,
+      "fullExact": true
     },
     {
       "name": "Ineligible bank",
@@ -279,20 +308,22 @@
         [
           null,
           null
-        ],
-        [
-          null,
-          null
         ]
       ],
       "exact": [
         false,
         false,
-        true,
         true
       ],
+      "calls": [
+        1,
+        2,
+        5
+      ],
       "checks": 2,
-      "full": 5
+      "full": 5,
+      "fullCalls": 8,
+      "fullExact": true
     },
     {
       "name": "Delivery cutoff",
@@ -311,20 +342,22 @@
         [
           "A4",
           7290
-        ],
-        [
-          "A4",
-          7290
         ]
       ],
       "exact": [
         false,
         false,
-        true,
         true
       ],
+      "calls": [
+        1,
+        2,
+        5
+      ],
       "checks": 2,
-      "full": 3
+      "full": 3,
+      "fullCalls": 6,
+      "fullExact": true
     },
     {
       "name": "One rupee gap",
@@ -343,20 +376,22 @@
         [
           "B1",
           22499
-        ],
-        [
-          "B1",
-          22499
         ]
       ],
       "exact": [
         false,
         true,
-        true,
         true
       ],
+      "calls": [
+        1,
+        2,
+        4
+      ],
       "checks": 1,
-      "full": 4
+      "full": 4,
+      "fullCalls": 7,
+      "fullExact": true
     },
     {
       "name": "Stack & round",
@@ -375,20 +410,22 @@
         [
           "B4",
           21600
-        ],
-        [
-          "B4",
-          21600
         ]
       ],
       "exact": [
         false,
         true,
-        true,
         true
       ],
+      "calls": [
+        1,
+        2,
+        4
+      ],
       "checks": 1,
-      "full": 4
+      "full": 4,
+      "fullCalls": 7,
+      "fullExact": true
     },
     {
       "name": "Stock loss",
@@ -407,20 +444,22 @@
         [
           "B2",
           23048
-        ],
-        [
-          "B2",
-          23048
         ]
       ],
       "exact": [
         false,
         false,
-        true,
         true
       ],
+      "calls": [
+        1,
+        2,
+        5
+      ],
       "checks": 2,
-      "full": 4
+      "full": 4,
+      "fullCalls": 7,
+      "fullExact": true
     },
     {
       "name": "Cashback excluded",
@@ -439,20 +478,22 @@
         [
           null,
           null
-        ],
-        [
-          null,
-          null
         ]
       ],
       "exact": [
         false,
         false,
-        true,
         true
       ],
+      "calls": [
+        1,
+        2,
+        4
+      ],
       "checks": 1,
-      "full": 4
+      "full": 4,
+      "fullCalls": 7,
+      "fullExact": true
     },
     {
       "name": "Fastest option",
@@ -471,20 +512,22 @@
         [
           "B2",
           23048
-        ],
-        [
-          "B2",
-          23048
         ]
       ],
       "exact": [
         false,
         true,
-        true,
         true
       ],
+      "calls": [
+        1,
+        2,
+        4
+      ],
       "checks": 1,
-      "full": 1
+      "full": 1,
+      "fullCalls": 4,
+      "fullExact": true
     },
     {
       "name": "Exact variant",
@@ -503,20 +546,22 @@
         [
           "C1",
           24000
-        ],
-        [
-          "C1",
-          24000
         ]
       ],
       "exact": [
         false,
         true,
-        true,
         true
       ],
+      "calls": [
+        1,
+        2,
+        4
+      ],
       "checks": 1,
-      "full": 3
+      "full": 3,
+      "fullCalls": 6,
+      "fullExact": true
     },
     {
       "name": "Bank cap",
@@ -535,20 +580,22 @@
         [
           "C3",
           25100
-        ],
-        [
-          "C3",
-          25100
         ]
       ],
       "exact": [
         false,
         false,
-        true,
         true
       ],
+      "calls": [
+        1,
+        2,
+        5
+      ],
       "checks": 2,
-      "full": 3
+      "full": 3,
+      "fullCalls": 6,
+      "fullExact": true
     },
     {
       "name": "Reprice remains best",
@@ -567,20 +614,22 @@
         [
           "C2",
           25999
-        ],
-        [
-          "C2",
-          25999
         ]
       ],
       "exact": [
         false,
         false,
-        true,
         true
       ],
+      "calls": [
+        1,
+        2,
+        4
+      ],
       "checks": 1,
-      "full": 3
+      "full": 3,
+      "fullCalls": 6,
+      "fullExact": true
     },
     {
       "name": "Deadline reversal",
@@ -599,20 +648,22 @@
         [
           "C2",
           25999
-        ],
-        [
-          "C2",
-          25999
         ]
       ],
       "exact": [
         false,
         false,
-        true,
         true
       ],
+      "calls": [
+        1,
+        2,
+        4
+      ],
       "checks": 1,
-      "full": 2
+      "full": 2,
+      "fullCalls": 5,
+      "fullExact": true
     },
     {
       "name": "Budget miss",
@@ -631,20 +682,22 @@
         [
           null,
           null
-        ],
-        [
-          null,
-          null
         ]
       ],
       "exact": [
         true,
         false,
-        true,
         true
       ],
+      "calls": [
+        1,
+        2,
+        4
+      ],
       "checks": 1,
-      "full": 3
+      "full": 3,
+      "fullCalls": 6,
+      "fullExact": true
     },
     {
       "name": "Tie on payable",
@@ -663,20 +716,22 @@
         [
           "D2",
           3399
-        ],
-        [
-          "D2",
-          3399
         ]
       ],
       "exact": [
         false,
         false,
-        true,
         true
       ],
+      "calls": [
+        1,
+        2,
+        6
+      ],
       "checks": 3,
-      "full": 4
+      "full": 4,
+      "fullCalls": 7,
+      "fullExact": true
     },
     {
       "name": "Card alone wins",
@@ -695,20 +750,22 @@
         [
           "D2",
           3330
-        ],
-        [
-          "D2",
-          3330
         ]
       ],
       "exact": [
         false,
         false,
-        true,
         true
       ],
+      "calls": [
+        1,
+        2,
+        6
+      ],
       "checks": 3,
-      "full": 4
+      "full": 4,
+      "fullCalls": 7,
+      "fullExact": true
     },
     {
       "name": "No stock fallback",
@@ -727,20 +784,22 @@
         [
           null,
           null
-        ],
-        [
-          null,
-          null
         ]
       ],
       "exact": [
         false,
         false,
-        true,
         true
       ],
+      "calls": [
+        1,
+        2,
+        5
+      ],
       "checks": 2,
-      "full": 4
+      "full": 4,
+      "fullCalls": 7,
+      "fullExact": true
     },
     {
       "name": "One day only",
@@ -759,20 +818,22 @@
         [
           "D2",
           3399
-        ],
-        [
-          "D2",
-          3399
         ]
       ],
       "exact": [
         false,
         true,
-        true,
         true
       ],
+      "calls": [
+        1,
+        2,
+        4
+      ],
       "checks": 1,
-      "full": 1
+      "full": 1,
+      "fullCalls": 4,
+      "fullExact": true
     },
     {
       "name": "Ambiguous capacity",
@@ -791,20 +852,22 @@
         [
           "?",
           null
-        ],
-        [
-          "?",
-          null
         ]
       ],
       "exact": [
         true,
         true,
-        true,
         true
       ],
+      "calls": [
+        1,
+        1,
+        2
+      ],
       "checks": 0,
-      "full": 0
+      "full": 0,
+      "fullCalls": 2,
+      "fullExact": true
     },
     {
       "name": "Unavailable size",
@@ -823,20 +886,22 @@
         [
           "?",
           null
-        ],
-        [
-          "?",
-          null
         ]
       ],
       "exact": [
         true,
         true,
-        true,
         true
       ],
+      "calls": [
+        1,
+        1,
+        2
+      ],
       "checks": 0,
-      "full": 0
+      "full": 0,
+      "fullCalls": 2,
+      "fullExact": true
     },
     {
       "name": "Missing product",
@@ -855,20 +920,22 @@
         [
           "?",
           null
-        ],
-        [
-          "?",
-          null
         ]
       ],
       "exact": [
         true,
         true,
-        true,
         true
       ],
+      "calls": [
+        1,
+        1,
+        2
+      ],
       "checks": 0,
-      "full": 0
+      "full": 0,
+      "fullCalls": 2,
+      "fullExact": true
     },
     {
       "name": "Ambiguous card",
@@ -887,6 +954,172 @@
         [
           "?",
           null
+        ]
+      ],
+      "exact": [
+        true,
+        true,
+        true
+      ],
+      "calls": [
+        1,
+        1,
+        2
+      ],
+      "checks": 0,
+      "full": 0,
+      "fullCalls": 2,
+      "fullExact": true
+    },
+    {
+      "name": "Stable ID tie",
+      "query": "Orbit Mini Slate up to 1500 within 2 days",
+      "id": "E1",
+      "total": 1500,
+      "predictions": [
+        [
+          "E1",
+          1500
+        ],
+        [
+          "E1",
+          1500
+        ],
+        [
+          "E1",
+          1500
+        ]
+      ],
+      "exact": [
+        true,
+        true,
+        true
+      ],
+      "calls": [
+        1,
+        2,
+        4
+      ],
+      "checks": 1,
+      "full": 3,
+      "fullCalls": 6,
+      "fullExact": true
+    },
+    {
+      "name": "Easy exact fit",
+      "query": "speaker under 1501 tomorrow",
+      "id": "E1",
+      "total": 1500,
+      "predictions": [
+        [
+          "E1",
+          1500
+        ],
+        [
+          "E1",
+          1500
+        ],
+        [
+          "E1",
+          1500
+        ]
+      ],
+      "exact": [
+        true,
+        true,
+        true
+      ],
+      "calls": [
+        1,
+        2,
+        4
+      ],
+      "checks": 1,
+      "full": 2,
+      "fullCalls": 5,
+      "fullExact": true
+    },
+    {
+      "name": "No discounts needed",
+      "query": "Orbit Mini under ₹2,000 with HDFC",
+      "id": "E1",
+      "total": 1500,
+      "predictions": [
+        [
+          "E1",
+          1500
+        ],
+        [
+          "E1",
+          1500
+        ],
+        [
+          "E1",
+          1500
+        ]
+      ],
+      "exact": [
+        true,
+        true,
+        true
+      ],
+      "calls": [
+        1,
+        2,
+        4
+      ],
+      "checks": 1,
+      "full": 3,
+      "fullCalls": 6,
+      "fullExact": true
+    },
+    {
+      "name": "Unreachable budget",
+      "query": "speaker under ₹1,500",
+      "id": null,
+      "total": null,
+      "predictions": [
+        [
+          null,
+          null
+        ],
+        [
+          null,
+          null
+        ],
+        [
+          null,
+          null
+        ]
+      ],
+      "exact": [
+        true,
+        true,
+        true
+      ],
+      "calls": [
+        1,
+        2,
+        3
+      ],
+      "checks": 0,
+      "full": 3,
+      "fullCalls": 6,
+      "fullExact": true
+    },
+    {
+      "name": "Unknown capacity",
+      "query": "Nova 12 1 TB under 50k",
+      "id": "?",
+      "total": null,
+      "predictions": [
+        [
+          "?",
+          null
+        ],
+        [
+          "?",
+          null
         ],
         [
           "?",
@@ -896,13 +1129,255 @@
       "exact": [
         true,
         true,
+        true
+      ],
+      "calls": [
+        1,
+        1,
+        2
+      ],
+      "checks": 0,
+      "full": 0,
+      "fullCalls": 2,
+      "fullExact": true
+    },
+    {
+      "name": "Conflicting capacities",
+      "query": "Nova 12 128GB 256GB with SBI",
+      "id": "?",
+      "total": null,
+      "predictions": [
+        [
+          "?",
+          null
+        ],
+        [
+          "?",
+          null
+        ],
+        [
+          "?",
+          null
+        ]
+      ],
+      "exact": [
+        true,
         true,
         true
       ],
+      "calls": [
+        1,
+        1,
+        2
+      ],
       "checks": 0,
-      "full": 0
+      "full": 0,
+      "fullCalls": 2,
+      "fullExact": true
+    },
+    {
+      "name": "Different model",
+      "query": "Nova 12 Pro 128GB",
+      "id": "?",
+      "total": null,
+      "predictions": [
+        [
+          "?",
+          null
+        ],
+        [
+          "?",
+          null
+        ],
+        [
+          "?",
+          null
+        ]
+      ],
+      "exact": [
+        true,
+        true,
+        true
+      ],
+      "calls": [
+        1,
+        1,
+        2
+      ],
+      "checks": 0,
+      "full": 0,
+      "fullCalls": 2,
+      "fullExact": true
+    },
+    {
+      "name": "Unknown colour",
+      "query": "Sonic Arc Pro Arctic Purple",
+      "id": "?",
+      "total": null,
+      "predictions": [
+        [
+          "?",
+          null
+        ],
+        [
+          "?",
+          null
+        ],
+        [
+          "?",
+          null
+        ]
+      ],
+      "exact": [
+        true,
+        true,
+        true
+      ],
+      "calls": [
+        1,
+        1,
+        2
+      ],
+      "checks": 0,
+      "full": 0,
+      "fullCalls": 2,
+      "fullExact": true
+    },
+    {
+      "name": "Wrong sizing system",
+      "query": "Stride One US 9",
+      "id": "?",
+      "total": null,
+      "predictions": [
+        [
+          "?",
+          null
+        ],
+        [
+          "?",
+          null
+        ],
+        [
+          "?",
+          null
+        ]
+      ],
+      "exact": [
+        true,
+        true,
+        true
+      ],
+      "calls": [
+        1,
+        1,
+        2
+      ],
+      "checks": 0,
+      "full": 0,
+      "fullCalls": 2,
+      "fullExact": true
+    },
+    {
+      "name": "Card minimum after coupon",
+      "query": "Stride One UK 9 up to 3330 with HDFC tomorrow",
+      "id": "D2",
+      "total": 3330,
+      "predictions": [
+        [
+          null,
+          null
+        ],
+        [
+          "D2",
+          3330
+        ],
+        [
+          "D2",
+          3330
+        ]
+      ],
+      "exact": [
+        false,
+        true,
+        true
+      ],
+      "calls": [
+        1,
+        2,
+        4
+      ],
+      "checks": 1,
+      "full": 1,
+      "fullCalls": 4,
+      "fullExact": true
+    },
+    {
+      "name": "Fee boundary",
+      "query": "Nova 12 128GB up to 23047 tomorrow",
+      "id": null,
+      "total": null,
+      "predictions": [
+        [
+          "B2",
+          22999
+        ],
+        [
+          null,
+          null
+        ],
+        [
+          null,
+          null
+        ]
+      ],
+      "exact": [
+        false,
+        true,
+        true
+      ],
+      "calls": [
+        1,
+        2,
+        3
+      ],
+      "checks": 0,
+      "full": 1,
+      "fullCalls": 4,
+      "fullExact": true
+    },
+    {
+      "name": "Stock and budget",
+      "query": "Nova 12 128 GB within 3 days up to 23048",
+      "id": "B2",
+      "total": 23048,
+      "predictions": [
+        [
+          "B3",
+          22500
+        ],
+        [
+          "B3",
+          22500
+        ],
+        [
+          "B2",
+          23048
+        ]
+      ],
+      "exact": [
+        false,
+        false,
+        true
+      ],
+      "calls": [
+        1,
+        2,
+        5
+      ],
+      "checks": 2,
+      "full": 4,
+      "fullCalls": 7,
+      "fullExact": true
     }
-  ],
-  "checks": 38,
-  "full": 83
+  ]
 }

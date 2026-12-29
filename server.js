@@ -8,7 +8,7 @@ export function createApp(complete) {
   return createServer(async(req,res)=>{
     res.setHeader('Cache-Control','no-store');
     res.setHeader('X-Content-Type-Options','nosniff');
-    res.setHeader('Content-Security-Policy',"default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'self'; frame-ancestors 'none'; base-uri 'none'");
+    res.setHeader('Content-Security-Policy',"default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'self'; frame-ancestors 'none'; base-uri 'none'");
     function json(code,body){
       res.writeHead(code,{'Content-Type':'application/json'});
       res.end(JSON.stringify(body));
@@ -34,7 +34,7 @@ export function createApp(complete) {
       const {query,data}=JSON.parse(raw);
       json(200,await agent(query,data,complete));
     } catch(err) {
-      json(422,{error:'No recommendation issued. '+err.message});
+      json(422,{error:err.metrics?err.message:'Invalid request or quotes. No recommendation issued.'});
     } finally {busy=false;}
   });
 }

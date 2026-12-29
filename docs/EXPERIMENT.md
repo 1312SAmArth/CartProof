@@ -4,16 +4,21 @@
 
 A projection can fail when a coupon is rejected, a listing sells out, or a merchant changes price. We can verify in order of best possible payable amount and stop once no pending offer could improve the outcome.
 
-The fixed challenge set has 28 hand-labelled searches over four synthetic variants. The labels include 18 deals, 6 no-deal outcomes and 4 clarifications. An exact match requires both store ID and total for a deal, or the correct abstention type. All four policies share the same parser, deadline filter and ordering. Sticker uses the displayed item price alone. Offers calculates discounts and fees without observing checkout changes. Exhaustive checks every on-time listing. Adaptive uses the lower bound.
+The [fixed challenge set](../src/benchmark.js) contains 40 synthetic queries over five variants. Each expected listing ID and rupee total was specified by hand independently of the pricing engine. The labels are developer-authored, with no external annotator or held-out collection. There are 23 deals, 8 no-deal outcomes and 9 clarifications. The reference label uses a question mark for clarification and null for no deal. An exact match requires both ID and total for a deal, or the correct abstention type.
 
-| Policy | Exact outcomes | Listing checks |
-| --- | ---: | ---: |
-| Sticker | 6 / 28 | 0 |
-| Offers | 11 / 28 | 0 |
-| Exhaustive | 28 / 28 | 83 |
-| Adaptive | 28 / 28 | 38 |
+Three strategies share the same parser, delivery filter and tie order. Sticker ranks the advertised item price. Projected offers adds discounts and fees without probing checkout. Adaptive checks candidates in order of their lowest possible total and verifies the final result. The baselines make predictions for evaluation only. The demo never presents an unchecked baseline prediction as a verified deal.
 
-The adaptive policy avoided 45 of 83 simulated checks (54.2%). This counts listing checks, including any grouped in one call. It does not measure network latency, token savings or accuracy on a representative shopping population. The cases deliberately over-represent failures. Labels are developer-authored. No live LLM or retailer performance is implied.
+| Offline strategy | Exact outcomes | Tool calls | Listing probes |
+| --- | ---: | ---: | ---: |
+| Sticker price | 15 / 40 | 40 | 0 |
+| Projected offers | 22 / 40 | 71 | 0 |
+| Adaptive checkout | 40 / 40 | 155 | 44 |
+
+The exhaustive cross-check independently visits every on-time listing using the same quote arithmetic. It matched 40/40 with 211 tool calls and 100 listing probes. Adaptive avoided 56 of those 100 probes. Each search, compare, checkout and finish counts as one tool call. A checkout of three IDs counts as one call and three probes. Adaptive uses one ID per checkout.
+
+**Example labels.** For Orbit Mini all three listings cost ₹1,500 with no discounts. E1 and E2 arrive tomorrow, so E1 wins by ID. Under ₹1,500 excludes all three. On Nova 12 128 GB, B3 sells out and B2 costs ₹22,999 + ₹49 = ₹23,048. Its cashback cannot meet a ₹23,047 limit. A request for Nova 12 Pro 128 GB requires clarification because it is a different model.
+
+These cases intentionally include failed codes, stock changes, repricing, near-miss variants and tight boundaries. They provide regression evidence within this controlled setting. They do not measure real retailer coverage, latency, token savings or general shopping accuracy. No live language model was used for these results. The separate model runner keeps failures in its denominator.
 
 ## Why the bound works
 
@@ -27,6 +32,6 @@ This depends on a precise feed contract. A new coupon, changed shipping fee, or 
 
 ## Reproduce and extend
 
-Run `node evaluate.js --json` to reproduce results.json. Run `node --test` for the seeded comparison on 10,000 additional generated catalogs. The random test checks that the fast policy agrees with exhaustive verification and the bound never exceeds an observed total. Both policies share the pricing function, so this test cannot independently prove the pricing function is correct. The hand labels and focused arithmetic tests cover that gap in part.
+Run `node evaluate.js --json` to reproduce [results.json](results.json). Use the same order as the strategies array for each row’s predictions, exact flags and tool counts. Run `node --test` for the seeded comparison on 10,000 additional generated catalogs. The random test checks that the fast policy agrees with exhaustive verification and the bound never exceeds an observed total. Both policies share the pricing function, so this test cannot independently prove the pricing function is correct. The hand labels and focused arithmetic tests cover that gap in part.
 
 A next experiment would freeze a separate collection of consented, time-stamped checkout observations, label them independently and run the offline controller and two tool-capable models on identical requests. Measure exact outcomes, invalid-call rate, unnecessary probes, latency and cost per correct outcome. Run each model more than once. Report provider failures in the denominator.

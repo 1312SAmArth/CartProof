@@ -1,14 +1,17 @@
 import fs from 'node:fs';
 import {createInterface} from 'node:readline';
 import {catalog,demos} from './src/catalog.js';
-import {run,session} from './src/engine.js';
+import {run,session,replay} from './src/engine.js';
 import {agent} from './src/agent.js';
 
 const args=process.argv.slice(2);
 const path=args.find(x=>x.startsWith('--catalog='))?.slice(10);
 const data=path?JSON.parse(fs.readFileSync(path,'utf8')):catalog;
 const query=args.filter(x=>!x.startsWith('--')).join(' ')||demos[0];
-if(args.includes('--interactive')) {
+const saved=args.find(x=>x.startsWith('--replay='))?.slice(9);
+if(saved) {
+  console.log(JSON.stringify(replay(JSON.parse(fs.readFileSync(saved,'utf8'))),null,2));
+} else if(args.includes('--interactive')) {
   const s=session(query,data);
   console.log(JSON.stringify({query,actions:['search','compare','checkout','finish']}));
   for await(const line of createInterface({input:process.stdin})) {

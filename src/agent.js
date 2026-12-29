@@ -21,7 +21,13 @@ export const tools=[
 
 export function provider(env=process.env) {
   const base=env.MODEL_BASE_URL || 'https://api.openai.com/v1';
-  if(!env.MODEL_NAME || (!env.MODEL_API_KEY && !/^http:\/\/(127\.0\.0\.1|localhost)(:\d+)?\//.test(base)))
+  let url;
+  try {url=new URL(base);} catch {throw Error('Invalid model endpoint.');}
+  const local=['127.0.0.1','localhost','[::1]'].includes(url.hostname);
+  if(url.username || url.password || url.search || url.hash ||
+      !(url.protocol==='https:' || local && url.protocol==='http:'))
+    throw Error('Use HTTPS or a local HTTP model endpoint without embedded credentials.');
+  if(!env.MODEL_NAME || (!env.MODEL_API_KEY && !local))
     throw Error('Set MODEL_NAME and MODEL_API_KEY, or configure a local model endpoint.');
   return async messages=>{
     const response=await fetch(base.replace(/\/$/,'')+'/chat/completions',{
@@ -30,39 +36,58 @@ export function provider(env=process.env) {
       body:JSON.stringify({model:env.MODEL_NAME,messages,tools,tool_choice:'auto'})
     });
     if(!response.ok) throw Error('Model provider returned HTTP '+response.status);
-    const body=await response.json();
-    return {message:body.choices?.[0]?.message,tokens:body.usage?.total_tokens};
+    const body=await response.json().catch(()=>null);
+    return {message:body?.choices?.[0]?.message,tokens:body?.usage?.total_tokens};
   };
 }
 
 export async function agent(query,data=catalog,complete=provider(),maxRounds=12) {
+  if(!Number.isInteger(maxRounds)||maxRounds<1||maxRounds>12) throw Error('Use 1 to 12 model rounds.');
   const s=session(query,data);
   const messages=[{role:'system',content:system},{role:'user',content:query}];
   const calls=[];
-  let tokens=0, failures=0, known=true;
+  let tokens=0, failures=0, known=true, round=0, probes=0;
   const start=performance.now();
-  for(let round=1;round<=maxRounds;round++) {
-    const reply=await complete(messages);
-    if(!Number.isFinite(reply.tokens)) known=false;
+  const metrics=()=>({round,failures,calls,probes,tokens:known?tokens:null,ms:Math.round(performance.now()-start)});
+  function stop(reason){
+    const error=new Error(reason+'. No recommendation issued.');
+    error.metrics=metrics();
+    throw error;
+  }
+  while(round<maxRounds) {
+    round++;
+    let reply;
+    try { reply=await complete(messages); }
+    catch(err) {
+      known=false;
+      stop(/^Model provider returned HTTP [0-9]{3}$/.test(err?.message)?err.message:'Model provider failed or timed out');
+    }
+    if(!Number.isSafeInteger(reply?.tokens) || reply.tokens<0) known=false;
     else tokens+=reply.tokens;
-    const actions=reply.message?.tool_calls;
-    if(!Array.isArray(actions) || !actions.length || actions.length>24)
-      throw Error('Model returned no usable tool calls. No recommendation issued.');
+    const actions=reply?.message?.tool_calls;
+    if(!Array.isArray(actions) || !actions.length || actions.length>24 ||
+       actions.some(a=>a?.type!=='function' || typeof a.id!=='string' || !a.id ||
+         typeof a.function?.name!=='string' || typeof a.function.arguments!=='string') ||
+       new Set(actions.map(a=>a.id)).size!==actions.length)
+      stop('Model returned no usable tool calls');
     messages.push({role:'assistant',content:null,tool_calls:actions});
     for(const action of actions) {
       let output;
-      const name=action.function?.name;
+      const name=action.function.name;
+      const validName=tools.some(t=>t.function.name===name);
       try {
+        if(!validName) throw Error('Unknown tool');
         output=s.act(name,JSON.parse(action.function.arguments));
+        if(name==='checkout')probes+=output.length;
       } catch(err) {
         output={error:err instanceof SyntaxError?'Invalid JSON arguments':err.message};
         failures++;
       }
-      calls.push({round,name,error:output.error??null});
-      if(s.result) return {...s.result,metrics:{round,failures,calls,tokens:known?tokens:null,ms:Math.round(performance.now()-start)}};
+      calls.push({round,name:validName?name:'unknown',error:output.error??null});
+      if(s.result) return {...s.result,policy:'LLM',metrics:metrics()};
       messages.push({role:'tool',tool_call_id:action.id,content:JSON.stringify(output)});
-      if(failures>=3) throw Error('Three invalid tool calls. No recommendation issued.');
+      if(failures>=3) stop('Three invalid tool calls');
     }
   }
-  throw Error('Model exceeded its round limit. No recommendation issued.');
+  stop('Model exceeded its round limit');
 }

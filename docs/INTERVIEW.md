@@ -1,33 +1,21 @@
-# Showing CartProof to Save8
+# One-minute CartProof walkthrough
 
-## 60-second walkthrough
+**0–15 seconds · Open the demo**
 
-**0–15 seconds.** Open dist/index.html. “I wanted to answer a specific shopping question. If the best advertised coupon fails, how do we find the cheapest valid checkout without checking every store?”
+“I need these exact headphones under ₹8,000 with HDFC, delivered within four days. These are simulated quotes. EchoMart looks cheapest at ₹6,390, but watch what happens when we check the code.”
 
-**15–30 seconds.** Point to Agent activity and the receipt. “EchoMart shows ₹6,390. Its code fails, making it ₹7,990. PixelCart combines a ₹500 coupon with a card discount, then adds delivery. It comes to ₹7,050, saving ₹940 over the original store at checkout.”
+**15–30 seconds · Point to Agent activity and the receipt**
 
-**30–45 seconds.** Open Tool calls. “The controller sees the failed code only after calling checkout. For the other three stores, even the best valid price is ₹7,198 or more. We can stop after checking two. The verifier blocks an answer if an unchecked store could still win.”
+“BEAT20 fails and EchoMart returns to ₹7,990. PixelCart starts at ₹8,299. The coupon removes ₹500, HDFC takes another ₹779 after rounding, and delivery adds ₹30. I pay ₹7,050 now, saving ₹940.”
 
-**45–60 seconds.** Open Eval lab. “On 28 synthetic cases, my adaptive policy matched the full search with 38 checks instead of 83. I also tested 10,000 generated catalogs for agreement. The language model can drive these tools through a separate backend. These numbers measure the deterministic policy.”
+**30–45 seconds · Open Tool calls, then Replay**
 
-## Questions to prepare for
+“Only two stores needed checking. The other three cost at least ₹7,198 under their stated terms. The verifier blocks a decision while another listing could win. I can export the quotes and replay every accepted call offline.”
 
-**Why use an LLM when the algorithm is cheaper?**
+**45–60 seconds · Open Eval lab**
 
-For the fixed catalog, the algorithm is the default. It is predictable and already solves the routing problem. The model is an experimental controller. It is worth deploying only if a measured gain on harder tasks justifies the additional latency and cost. A useful next test would include messy merchant terms and multi-turn requests.
+“Adaptive checkout matched 40 hand-labelled cases using 44 probes. Exhaustive verification needed 100. Those are synthetic policy results. A model can drive the same tools, and its results are measured separately.”
 
-**What could break the stopping rule?**
+**If there is time**, switch to ICICI and show AudioBay at ₹6,998 with ₹800 paid later. Then change EchoMart's rejection to false in Catalog and watch it win at ₹6,390 with one check.
 
-If merchants add a hidden discount, lower delivery fees or change ETA, the bound may stop being valid. Mark possible price drops explicitly and refresh changed terms before comparing again. When the terms are uncertain, check all offers.
-
-**What does the benchmark miss?**
-
-The cases are synthetic, controlled, and written alongside the code. The randomized test shares the same pricing implementation on both sides. A stronger follow-up is a separately labelled, unseen set of real checkout snapshots, collected with permission and no account data.
-
-## Application description
-
-CartProof is a tool-using shopping agent that recovers from failed coupons, compares eligible card offers and shows the amount payable today. An adaptive verification policy matched exhaustive search on 28 synthetic cases using 54% fewer simulated checkout checks. The project includes a model adapter, an interactive trace and a reproducible evaluation suite.
-
-## Before presenting
-
-Run the example, change one fixture and predict what will happen. Try changing EchoMart’s checkout rejection to false. It should win at ₹6,390 after a single check. Be ready to explain what you tested yourself, where coding assistance was used and how the controller differs from the verifier. Describe provider performance only after running and recording an actual model experiment.
+**Likely follow-up** — What can break early stopping? A lower fee or new discount can invalidate a price floor. A live integration needs explicit guarantees, fresh evidence and a way to withhold a decision when verification fails.

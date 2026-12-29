@@ -1,4 +1,4 @@
-import {run,resolve,fits,rank} from './engine.js';
+import {run,session,fits,rank} from './engine.js';
 import {catalog} from './catalog.js';
 
 // Hand-labelled outcomes. No expected values are computed by the engine.
@@ -31,18 +31,46 @@ export const cases = [
   ['Unavailable size','shoes UK 8','?',null],
   ['Missing product','coffee grinder','?',null],
   ['Ambiguous card','headphones with ICICI or SBI','?',null],
+  ['Stable ID tie','Orbit Mini Slate up to 1500 within 2 days','E1',1500],
+  ['Easy exact fit','speaker under 1501 tomorrow','E1',1500],
+  ['No discounts needed','Orbit Mini under ₹2,000 with HDFC','E1',1500],
+  ['Unreachable budget','speaker under ₹1,500',null,null],
+  ['Unknown capacity','Nova 12 1 TB under 50k','?',null],
+  ['Conflicting capacities','Nova 12 128GB 256GB with SBI','?',null],
+  ['Different model','Nova 12 Pro 128GB','?',null],
+  ['Unknown colour','Sonic Arc Pro Arctic Purple','?',null],
+  ['Wrong sizing system','Stride One US 9','?',null],
+  ['Card minimum after coupon','Stride One UK 9 up to 3330 with HDFC tomorrow','D2',3330],
+  ['Fee boundary','Nova 12 128GB up to 23047 tomorrow',null,null],
+  ['Stock and budget','Nova 12 128 GB within 3 days up to 23048','B2',23048],
 ];
 export const identity = r => r.status==='clarify'?'?':r.id;
+export const strategies=['Sticker price','Projected offers','Adaptive checkout'];
+
+// Baselines are predictions only. Neither has permission to commit an offer.
+function baseline(query,project){
+  const s=session(query);
+  const intent=s.act('search');
+  if(!intent.product) return {prediction:['?',null],calls:1};
+  const first=project?s.act('compare')[0]:intent.offers.filter(o=>o.days<=intent.days)
+    .map(o=>({...o,total:o.price})).sort(rank)[0];
+  const prediction=first && fits(intent,first.total)?[first.id,first.total]:[null,null];
+  return {prediction,calls:project?2:1};
+}
+
 export function benchmark(){
   const rows=cases.map(([name,query,id,total])=>{
-    const {item,...intent}=resolve(query);
+    const sticker=baseline(query,false), projected=baseline(query,true);
     const r=run(query), all=run(query,catalog,true);
-    const list=item?.offers.filter(o=>o.days<=intent.days).map(o=>({...o,total:o.price})).sort(rank)||[];
-    function predict(q){return !item?['?',null]:q && fits(intent,q.total)?[q.id,q.total]:[null,null];}
-    const predictions=[predict(list[0]),predict(r.estimates[0]),[identity(all),all.payable],[identity(r),r.payable]];
+    const predictions=[sticker.prediction,projected.prediction,[identity(r),r.payable]];
     const exact=predictions.map(([i,t])=>i===id && t===total);
-    return {name,query,id,total,predictions,exact,checks:r.checked.length,full:all.checked.length};
+    return {name,query,id,total,predictions,exact,calls:[sticker.calls,projected.calls,r.trace.length],
+      checks:r.checked.length,full:all.checked.length,fullCalls:all.trace.length,
+      fullExact:identity(all)===id && all.payable===total};
   });
-  const scores=rows[0].exact.map((_,i)=>rows.filter(row=>row.exact[i]).length);
-  return {scores,rows,checks:rows.reduce((sum,r)=>sum+r.checks,0),full:rows.reduce((sum,r)=>sum+r.full,0)};
+  const sum=fn=>rows.reduce((n,row)=>n+fn(row),0);
+  const scores=strategies.map((_,i)=>sum(r=>Number(r.exact[i])));
+  return {strategies,scores,calls:strategies.map((_,i)=>sum(r=>r.calls[i])),
+    checks:sum(r=>r.checks),full:sum(r=>r.full),fullCalls:sum(r=>r.fullCalls),
+    fullExact:sum(r=>Number(r.fullExact)),rows};
 }
