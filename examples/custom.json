@@ -1,0 +1,13 @@
+[
+  {
+    "product": "Desk Lamp",
+    "variant": "Warm",
+    "aliases": ["lamp"],
+    "offers": [
+      {"id":"L1","store":"Shop A","price":1400,"fee":50,"days":2,
+       "coupon":{"code":"LIGHT","min":1200,"off":200},"checkout":{"reject":true}},
+      {"id":"L2","store":"Shop B","price":1500,"days":1,
+       "bank":{"card":"SBI","percent":10,"min":1000,"cap":200}}
+    ]
+  }
+]

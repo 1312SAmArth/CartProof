@@ -1,0 +1,908 @@
+{
+  "scores": [
+    6,
+    11,
+    28,
+    28
+  ],
+  "rows": [
+    {
+      "name": "Failed coupon",
+      "query": "Arc Pro headphones under ₹8,000 with HDFC",
+      "id": "A2",
+      "total": 7050,
+      "predictions": [
+        [
+          "A5",
+          6999
+        ],
+        [
+          "A1",
+          6390
+        ],
+        [
+          "A2",
+          7050
+        ],
+        [
+          "A2",
+          7050
+        ]
+      ],
+      "exact": [
+        false,
+        false,
+        true,
+        true
+      ],
+      "checks": 2,
+      "full": 5
+    },
+    {
+      "name": "Bank switch",
+      "query": "headphones with ICICI",
+      "id": "A3",
+      "total": 6998,
+      "predictions": [
+        [
+          "A5",
+          6999
+        ],
+        [
+          "A1",
+          6390
+        ],
+        [
+          "A3",
+          6998
+        ],
+        [
+          "A3",
+          6998
+        ]
+      ],
+      "exact": [
+        false,
+        false,
+        true,
+        true
+      ],
+      "checks": 2,
+      "full": 5
+    },
+    {
+      "name": "Exclusive benefits",
+      "query": "Arc Pro with SBI",
+      "id": "A4",
+      "total": 6790,
+      "predictions": [
+        [
+          "A5",
+          6999
+        ],
+        [
+          "A1",
+          6390
+        ],
+        [
+          "A4",
+          6790
+        ],
+        [
+          "A4",
+          6790
+        ]
+      ],
+      "exact": [
+        false,
+        false,
+        true,
+        true
+      ],
+      "checks": 2,
+      "full": 5
+    },
+    {
+      "name": "Repriced listing",
+      "query": "headphones without a card",
+      "id": "A4",
+      "total": 7290,
+      "predictions": [
+        [
+          "A5",
+          6999
+        ],
+        [
+          "A1",
+          6390
+        ],
+        [
+          "A4",
+          7290
+        ],
+        [
+          "A4",
+          7290
+        ]
+      ],
+      "exact": [
+        false,
+        false,
+        true,
+        true
+      ],
+      "checks": 3,
+      "full": 5
+    },
+    {
+      "name": "Strict ceiling",
+      "query": "Arc Pro under 7050 HDFC",
+      "id": null,
+      "total": null,
+      "predictions": [
+        [
+          "A5",
+          6999
+        ],
+        [
+          "A1",
+          6390
+        ],
+        [
+          null,
+          null
+        ],
+        [
+          null,
+          null
+        ]
+      ],
+      "exact": [
+        false,
+        false,
+        true,
+        true
+      ],
+      "checks": 1,
+      "full": 5
+    },
+    {
+      "name": "Inclusive ceiling",
+      "query": "Arc Pro up to 7050 HDFC",
+      "id": "A2",
+      "total": 7050,
+      "predictions": [
+        [
+          "A5",
+          6999
+        ],
+        [
+          "A1",
+          6390
+        ],
+        [
+          "A2",
+          7050
+        ],
+        [
+          "A2",
+          7050
+        ]
+      ],
+      "exact": [
+        false,
+        false,
+        true,
+        true
+      ],
+      "checks": 2,
+      "full": 5
+    },
+    {
+      "name": "Shipping fee",
+      "query": "headphones within 1 day",
+      "id": "A2",
+      "total": 7829,
+      "predictions": [
+        [
+          "A2",
+          8299
+        ],
+        [
+          "A2",
+          7829
+        ],
+        [
+          "A2",
+          7829
+        ],
+        [
+          "A2",
+          7829
+        ]
+      ],
+      "exact": [
+        false,
+        true,
+        true,
+        true
+      ],
+      "checks": 1,
+      "full": 1
+    },
+    {
+      "name": "Too late",
+      "query": "headphones today",
+      "id": null,
+      "total": null,
+      "predictions": [
+        [
+          null,
+          null
+        ],
+        [
+          null,
+          null
+        ],
+        [
+          null,
+          null
+        ],
+        [
+          null,
+          null
+        ]
+      ],
+      "exact": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "checks": 0,
+      "full": 0
+    },
+    {
+      "name": "Ineligible bank",
+      "query": "headphones under 7200 with AXIS",
+      "id": null,
+      "total": null,
+      "predictions": [
+        [
+          "A5",
+          6999
+        ],
+        [
+          "A1",
+          6390
+        ],
+        [
+          null,
+          null
+        ],
+        [
+          null,
+          null
+        ]
+      ],
+      "exact": [
+        false,
+        false,
+        true,
+        true
+      ],
+      "checks": 2,
+      "full": 5
+    },
+    {
+      "name": "Delivery cutoff",
+      "query": "headphones with ICICI within 2 days",
+      "id": "A4",
+      "total": 7290,
+      "predictions": [
+        [
+          "A4",
+          7690
+        ],
+        [
+          "A1",
+          6390
+        ],
+        [
+          "A4",
+          7290
+        ],
+        [
+          "A4",
+          7290
+        ]
+      ],
+      "exact": [
+        false,
+        false,
+        true,
+        true
+      ],
+      "checks": 2,
+      "full": 3
+    },
+    {
+      "name": "One rupee gap",
+      "query": "Nova 12 128 GB with SBI",
+      "id": "B1",
+      "total": 22499,
+      "predictions": [
+        [
+          "B3",
+          22500
+        ],
+        [
+          "B1",
+          22499
+        ],
+        [
+          "B1",
+          22499
+        ],
+        [
+          "B1",
+          22499
+        ]
+      ],
+      "exact": [
+        false,
+        true,
+        true,
+        true
+      ],
+      "checks": 1,
+      "full": 4
+    },
+    {
+      "name": "Stack & round",
+      "query": "Nova 12 128GB with HDFC",
+      "id": "B4",
+      "total": 21600,
+      "predictions": [
+        [
+          "B3",
+          22500
+        ],
+        [
+          "B4",
+          21600
+        ],
+        [
+          "B4",
+          21600
+        ],
+        [
+          "B4",
+          21600
+        ]
+      ],
+      "exact": [
+        false,
+        true,
+        true,
+        true
+      ],
+      "checks": 1,
+      "full": 4
+    },
+    {
+      "name": "Stock loss",
+      "query": "Nova 12 128 GB",
+      "id": "B2",
+      "total": 23048,
+      "predictions": [
+        [
+          "B3",
+          22500
+        ],
+        [
+          "B3",
+          22500
+        ],
+        [
+          "B2",
+          23048
+        ],
+        [
+          "B2",
+          23048
+        ]
+      ],
+      "exact": [
+        false,
+        false,
+        true,
+        true
+      ],
+      "checks": 2,
+      "full": 4
+    },
+    {
+      "name": "Cashback excluded",
+      "query": "Nova 12 128 GB under 23000",
+      "id": null,
+      "total": null,
+      "predictions": [
+        [
+          "B3",
+          22500
+        ],
+        [
+          "B3",
+          22500
+        ],
+        [
+          null,
+          null
+        ],
+        [
+          null,
+          null
+        ]
+      ],
+      "exact": [
+        false,
+        false,
+        true,
+        true
+      ],
+      "checks": 1,
+      "full": 4
+    },
+    {
+      "name": "Fastest option",
+      "query": "Nova 12 128GB by tomorrow",
+      "id": "B2",
+      "total": 23048,
+      "predictions": [
+        [
+          "B2",
+          22999
+        ],
+        [
+          "B2",
+          23048
+        ],
+        [
+          "B2",
+          23048
+        ],
+        [
+          "B2",
+          23048
+        ]
+      ],
+      "exact": [
+        false,
+        true,
+        true,
+        true
+      ],
+      "checks": 1,
+      "full": 1
+    },
+    {
+      "name": "Exact variant",
+      "query": "Nova 12 256GB with ICICI",
+      "id": "C1",
+      "total": 24000,
+      "predictions": [
+        [
+          "C2",
+          25500
+        ],
+        [
+          "C1",
+          24000
+        ],
+        [
+          "C1",
+          24000
+        ],
+        [
+          "C1",
+          24000
+        ]
+      ],
+      "exact": [
+        false,
+        true,
+        true,
+        true
+      ],
+      "checks": 1,
+      "full": 3
+    },
+    {
+      "name": "Bank cap",
+      "query": "Nova 12 256GB with SBI",
+      "id": "C3",
+      "total": 25100,
+      "predictions": [
+        [
+          "C2",
+          25500
+        ],
+        [
+          "C2",
+          24500
+        ],
+        [
+          "C3",
+          25100
+        ],
+        [
+          "C3",
+          25100
+        ]
+      ],
+      "exact": [
+        false,
+        false,
+        true,
+        true
+      ],
+      "checks": 2,
+      "full": 3
+    },
+    {
+      "name": "Reprice remains best",
+      "query": "Nova 12 256GB",
+      "id": "C2",
+      "total": 25999,
+      "predictions": [
+        [
+          "C2",
+          25500
+        ],
+        [
+          "C2",
+          24500
+        ],
+        [
+          "C2",
+          25999
+        ],
+        [
+          "C2",
+          25999
+        ]
+      ],
+      "exact": [
+        false,
+        false,
+        true,
+        true
+      ],
+      "checks": 1,
+      "full": 3
+    },
+    {
+      "name": "Deadline reversal",
+      "query": "Nova 12 256GB with SBI within 2 days",
+      "id": "C2",
+      "total": 25999,
+      "predictions": [
+        [
+          "C2",
+          25500
+        ],
+        [
+          "C2",
+          24500
+        ],
+        [
+          "C2",
+          25999
+        ],
+        [
+          "C2",
+          25999
+        ]
+      ],
+      "exact": [
+        false,
+        false,
+        true,
+        true
+      ],
+      "checks": 1,
+      "full": 2
+    },
+    {
+      "name": "Budget miss",
+      "query": "Nova 12 256GB under ₹25k",
+      "id": null,
+      "total": null,
+      "predictions": [
+        [
+          null,
+          null
+        ],
+        [
+          "C2",
+          24500
+        ],
+        [
+          null,
+          null
+        ],
+        [
+          null,
+          null
+        ]
+      ],
+      "exact": [
+        true,
+        false,
+        true,
+        true
+      ],
+      "checks": 1,
+      "full": 3
+    },
+    {
+      "name": "Tie on payable",
+      "query": "Stride One UK 9",
+      "id": "D2",
+      "total": 3399,
+      "predictions": [
+        [
+          "D3",
+          2999
+        ],
+        [
+          "D4",
+          3299
+        ],
+        [
+          "D2",
+          3399
+        ],
+        [
+          "D2",
+          3399
+        ]
+      ],
+      "exact": [
+        false,
+        false,
+        true,
+        true
+      ],
+      "checks": 3,
+      "full": 4
+    },
+    {
+      "name": "Card alone wins",
+      "query": "Stride One with HDFC",
+      "id": "D2",
+      "total": 3330,
+      "predictions": [
+        [
+          "D3",
+          2999
+        ],
+        [
+          "D4",
+          3299
+        ],
+        [
+          "D2",
+          3330
+        ],
+        [
+          "D2",
+          3330
+        ]
+      ],
+      "exact": [
+        false,
+        false,
+        true,
+        true
+      ],
+      "checks": 3,
+      "full": 4
+    },
+    {
+      "name": "No stock fallback",
+      "query": "shoes under 3350",
+      "id": null,
+      "total": null,
+      "predictions": [
+        [
+          "D3",
+          2999
+        ],
+        [
+          "D4",
+          3299
+        ],
+        [
+          null,
+          null
+        ],
+        [
+          null,
+          null
+        ]
+      ],
+      "exact": [
+        false,
+        false,
+        true,
+        true
+      ],
+      "checks": 2,
+      "full": 4
+    },
+    {
+      "name": "One day only",
+      "query": "shoes within 1 day with SBI",
+      "id": "D2",
+      "total": 3399,
+      "predictions": [
+        [
+          "D2",
+          3699
+        ],
+        [
+          "D2",
+          3399
+        ],
+        [
+          "D2",
+          3399
+        ],
+        [
+          "D2",
+          3399
+        ]
+      ],
+      "exact": [
+        false,
+        true,
+        true,
+        true
+      ],
+      "checks": 1,
+      "full": 1
+    },
+    {
+      "name": "Ambiguous capacity",
+      "query": "Nova 12 under 25k",
+      "id": "?",
+      "total": null,
+      "predictions": [
+        [
+          "?",
+          null
+        ],
+        [
+          "?",
+          null
+        ],
+        [
+          "?",
+          null
+        ],
+        [
+          "?",
+          null
+        ]
+      ],
+      "exact": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "checks": 0,
+      "full": 0
+    },
+    {
+      "name": "Unavailable size",
+      "query": "shoes UK 8",
+      "id": "?",
+      "total": null,
+      "predictions": [
+        [
+          "?",
+          null
+        ],
+        [
+          "?",
+          null
+        ],
+        [
+          "?",
+          null
+        ],
+        [
+          "?",
+          null
+        ]
+      ],
+      "exact": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "checks": 0,
+      "full": 0
+    },
+    {
+      "name": "Missing product",
+      "query": "coffee grinder",
+      "id": "?",
+      "total": null,
+      "predictions": [
+        [
+          "?",
+          null
+        ],
+        [
+          "?",
+          null
+        ],
+        [
+          "?",
+          null
+        ],
+        [
+          "?",
+          null
+        ]
+      ],
+      "exact": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "checks": 0,
+      "full": 0
+    },
+    {
+      "name": "Ambiguous card",
+      "query": "headphones with ICICI or SBI",
+      "id": "?",
+      "total": null,
+      "predictions": [
+        [
+          "?",
+          null
+        ],
+        [
+          "?",
+          null
+        ],
+        [
+          "?",
+          null
+        ],
+        [
+          "?",
+          null
+        ]
+      ],
+      "exact": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "checks": 0,
+      "full": 0
+    }
+  ],
+  "checks": 38,
+  "full": 83
+}

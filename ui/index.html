@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CartProof — Shopping agent lab</title>
+<style>/* STYLES */</style>
+</head>
+<body>
+<header><div class="wrap bar">
+  <div class="brand"><svg width="35" height="38" viewBox="0 0 40 42" fill="none" aria-hidden="true"><path d="M12 15V11a8 8 0 0 1 16 0v4" stroke="#334be8" stroke-width="4"/><path d="M4 14Q4 11 7 11H33Q36 11 36 14L38 35Q38 40 33 40H7Q2 40 2 35Z" fill="#334be8"/><path d="m12.5 25 5 5 10-11" stroke="white" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.7"/></svg>CartProof</div>
+  <nav><button id="finder" class="active">Deal finder</button><button id="lab">Eval lab</button></nav>
+  <button id="catalogBtn" class="outline"></button>
+</div></header>
+<main class="wrap">
+<section id="home">
+  <div class="intro"><h1>Find the best checkout price<span>.</span></h1>
+  <div class="mode"><i></i><span id="source">Simulated offers</span></div></div>
+  <form id="searchForm"><span id="lens"></span><input type="text" maxlength="400" aria-label="Shopping request" required id="request" autocomplete="off"><button class="primary" id="submit">Run agent</button></form>
+  <div class="filters">
+    <label id="samples"><select aria-label="Example searches" id="examples"></select></label>
+    <label><select id="payment" aria-label="Payment card"></select></label>
+    <label><select id="deadline" aria-label="Delivery deadline"></select></label>
+    <label><select id="strategy" aria-label="Agent policy"><option value="adaptive">Adaptive</option><option value="full">Exhaustive</option></select></label>
+  </div>
+  <div id="error" role="alert" hidden></div>
+  <div id="results" aria-live="polite"></div>
+</section>
+<section id="evaluation" hidden></section>
+<footer><span>CartProof &nbsp; / &nbsp; Built by Samarth Mahajan</span><button id="about">How it works</button></footer>
+</main>
+<dialog id="dialog"><div class="dialogHead"><h2 id="dialogTitle"></h2><button id="close" aria-label="Close">×</button></div><div id="dialogBody"></div></dialog>
+<script type="module">/* MODULES */</script>
+</body></html>

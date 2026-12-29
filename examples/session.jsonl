@@ -1,0 +1,5 @@
+{"tool":"search","args":{}}
+{"tool":"compare","args":{}}
+{"tool":"checkout","args":{"ids":["A1"]}}
+{"tool":"checkout","args":{"ids":["A2"]}}
+{"tool":"finish","args":{"id":"A2"}}
